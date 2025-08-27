@@ -1,19 +1,22 @@
 {
-  "name": "n8n-nodes-<...>",
-  "version": "0.1.0",
-  "description": "",
+  "name": "n8n-nodes-firebase-admin",
+  "version": "1.0.0",
+  "description": "n8n node for Firebase Admin SDK integration",
   "keywords": [
-    "n8n-community-node-package"
+    "n8n-community-node-package",
+    "firebase",
+    "firebase-admin",
+    "n8n"
   ],
   "license": "MIT",
-  "homepage": "",
+  "homepage": "https://github.com/DyllasDek/n8n-nodes-firebase-admin",
   "author": {
-    "name": "",
-    "email": ""
+    "name": "Danila Korneenko",
+    "email": "d.korneenko@innopolis.university"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/<...>/n8n-nodes-<...>.git"
+    "url": "git+https://github.com/DyllasDek/n8n-nodes-firebase-admin.git"
   },
   "engines": {
     "node": ">=20.15"
@@ -25,7 +28,8 @@
     "format": "prettier nodes credentials --write",
     "lint": "eslint nodes credentials package.json",
     "lintfix": "eslint nodes credentials package.json --fix",
-    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json"
+    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json",
+    "test:config": "node test-firebase-config.js"
   },
   "files": [
     "dist"
@@ -33,12 +37,10 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "credentials": [
-      "dist/credentials/ExampleCredentialsApi.credentials.js",
-      "dist/credentials/HttpBinApi.credentials.js"
+      "dist/credentials/FirebaseApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/ExampleNode/ExampleNode.node.js",
-      "dist/nodes/HttpBin/HttpBin.node.js"
+      "dist/nodes/Firebase/Firebase.node.js"
     ]
   },
   "devDependencies": {
@@ -51,5 +53,8 @@
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.4.0"
   }
 }

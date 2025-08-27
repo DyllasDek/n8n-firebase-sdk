@@ -1,48 +1,165 @@
-![Banner image](https://user-images.githubusercontent.com/10284570/173569848-c624317f-42b1-45a6-ab09-f0ea3c247648.png)
+# Firebase Node for n8n
 
-# n8n-nodes-starter
+![Firebase n8n Integration](https://img.shields.io/badge/Firebase-n8n-orange?style=flat-square&logo=firebase)
 
-This repo contains example nodes to help you get started building your own custom integrations for [n8n](https://n8n.io). It includes the node linter and other dependencies.
+This node allows you to interact with Firebase Admin SDK in n8n to perform various operations with Firebase Authentication.
 
-To make your custom node available to the community, you must create it as an npm package, and [submit it to the npm registry](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry).
+## Features
 
-If you would like your node to be available on n8n cloud you can also [submit your node for verification](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/).
+### Authentication Operations
 
-## Prerequisites
+1. **Verify ID Token** - Verify Firebase ID token
+2. **Get User by UID** - Get user information by UID
+3. **List All Users** - List all users in Firebase Auth
+4. **Create User** - Create a new user
+5. **Update User** - Update user information
+6. **Delete User** - Delete a user
 
-You need the following installed on your development machine:
+## Installation
 
-* [git](https://git-scm.com/downloads)
-* Node.js and npm. Minimum version Node 20. You can find instructions on how to install both using nvm (Node Version Manager) for Linux, Mac, and WSL [here](https://github.com/nvm-sh/nvm). For Windows users, refer to Microsoft's guide to [Install NodeJS on Windows](https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows).
-* Install n8n with:
-  ```
-  npm install n8n -g
-  ```
-* Recommended: follow n8n's guide to [set up your development environment](https://docs.n8n.io/integrations/creating-nodes/build/node-development-environment/).
+1. Make sure you have Node.js version 20.15 or higher installed
+2. Install dependencies: `npm install`
+3. Build the project: `npm run build`
 
-## Using this starter
+## Setting up credentials
 
-These are the basic steps for working with the starter. For detailed guidance on creating and publishing nodes, refer to the [documentation](https://docs.n8n.io/integrations/creating-nodes/).
+### Method 1: Service Account JSON (Recommended)
 
-1. [Generate a new repository](https://github.com/n8n-io/n8n-nodes-starter/generate) from this template repository.
-2. Clone your new repo:
-   ```
-   git clone https://github.com/<your organization>/<your-repo-name>.git
-   ```
-3. Run `npm i` to install dependencies.
-4. Open the project in your editor.
-5. Browse the examples in `/nodes` and `/credentials`. Modify the examples, or replace them with your own nodes.
-6. Update the `package.json` to match your details.
-7. Run `npm run lint` to check for errors or `npm run lintfix` to automatically fix errors when possible.
-8. Test your node locally. Refer to [Run your node locally](https://docs.n8n.io/integrations/creating-nodes/test/run-node-locally/) for guidance.
-9. Replace this README with documentation for your node. Use the [README_TEMPLATE](README_TEMPLATE.md) to get started.
-10. Update the LICENSE file to use your details.
-11. [Publish](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry) your package to npm.
+1. Go to [Firebase Console](https://console.firebase.google.com/)
+2. Select your project
+3. Go to Project Settings > Service Accounts
+4. Click "Generate New Private Key"
+5. Download the JSON file
+6. In n8n, paste the contents of the JSON file in the "Service Account JSON" field
 
-## More information
+### Method 2: Individual fields
 
-Refer to our [documentation on creating nodes](https://docs.n8n.io/integrations/creating-nodes/) for detailed information on building your own nodes.
+1. **Project ID** - Your Firebase project ID
+2. **Private Key** - Private key from the service account
+3. **Client Email** - Client email from the service account
+
+## Usage
+
+### Verify ID Token
+
+Verifies a Firebase ID token and returns user information.
+
+**Parameters:**
+- `ID Token` - Firebase ID token to verify
+
+**Returns:**
+- User information (uid, email, displayName, etc.)
+
+### Get User by UID
+
+Gets user information by their UID.
+
+**Parameters:**
+- `User UID` - User UID
+
+**Returns:**
+- Complete user information
+
+### List All Users
+
+Gets a list of all users in Firebase Auth.
+
+**Parameters:**
+- `Max Results` - Maximum number of users to return (max 1000)
+- `Next Page Token` - Token for pagination (optional)
+
+**Returns:**
+- List of users with pagination information
+
+### Create User
+
+Creates a new user in Firebase Auth.
+
+**Parameters:**
+- `Email` - User's email address
+- `Password` - User's password
+- `Display Name` - Display name
+- `Phone Number` - Phone number
+- `Email Verified` - Whether the email is verified
+- `Disabled` - Whether the account is disabled
+
+**Returns:**
+- Information about the created user
+
+### Update User
+
+Updates information about an existing user.
+
+**Parameters:**
+- `User UID` - UID of the user to update
+- `Email` - New email address
+- `Display Name` - New display name
+- `Phone Number` - New phone number
+- `Email Verified` - Email verification status
+- `Disabled` - Account status
+
+**Returns:**
+- Updated user information
+
+### Delete User
+
+Deletes a user from Firebase Auth.
+
+**Parameters:**
+- `User UID` - UID of the user to delete
+
+**Returns:**
+- Success message
+
+## Usage examples
+
+### Verify user token
+
+```json
+{
+  "resource": "auth",
+  "operation": "verifyIdToken",
+  "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+### Get list of users
+
+```json
+{
+  "resource": "auth",
+  "operation": "listUsers",
+  "maxResults": 100
+}
+```
+
+### Create new user
+
+```json
+{
+  "resource": "auth",
+  "operation": "createUser",
+  "email": "user@example.com",
+  "password": "securepassword123",
+  "displayName": "John Doe",
+  "emailVerified": false,
+  "disabled": false
+}
+```
+
+## Security
+
+- Firebase credentials are stored in encrypted form
+- Use service account with minimal required permissions
+- Do not share private keys in plain text
+
+## Support
+
+If you encounter problems:
+1. Check the correctness of Firebase credentials
+2. Make sure the service account has permissions for Firebase Auth
+3. Check n8n logs for additional error information
 
 ## License
 
-[MIT](https://github.com/n8n-io/n8n-nodes-starter/blob/master/LICENSE.md)
+MIT License
